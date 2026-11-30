@@ -3,7 +3,8 @@ const maxRequestsPerMinute = 1200;
 const maxRequestsPerIpPerMinute = 120;
 const maxEnrollmentsPerIpPerMinute = 5;
 
-export function createTrafficLimits() {
+export function createTrafficLimits(disabled = false) {
+    if (disabled) return {admit: () => true, release: () => {}};
     const clients = new Map<string, {requests: number; enrollments: number}>();
     let minute = -1;
     let requests = 0;

@@ -37,6 +37,8 @@ function createRuntime() {
     const realm = process.env.EDUMFA_PASSKEY_TEST_REALM?.trim();
     if (!!user !== !!realm) throw new Error("Set both passkey test user and realm.");
     const service = createTesterService({
+        disableLimits:
+            process.env.NODE_ENV === "development" && ["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname),
         origin: origin.origin,
         instanceUrl: instance.href.replace(/\/+$/, ""),
         username: process.env.EDUMFA_TEST_USERNAME!,

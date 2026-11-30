@@ -51,6 +51,8 @@ EDUMFA_TEST_PASSWORD=replace-with-the-service-account-password
 
 Open the site using the exact origin configured in `TOKEN_TESTER_ORIGIN`. For production, set it to the public website origin. Set the eduMFA credentials in the web server’s environment. Restart the web server after changing the configuration.
 
+When running `bun run dev` with a localhost, IPv4 loopback, or IPv6 loopback `TOKEN_TESTER_ORIGIN`, the tester bypasses token capacity limits, request and enrollment rate limits, verification rate limits, and the challenge cooldown. Production runs enforce these limits.
+
 Existing `PUSH_TESTER_*` settings are accepted as fallbacks for `TOKEN_TESTER_*`. Existing browser sessions and the previous `.push-tester.sqlite` inventory are reused automatically. New installations use `.token-tester.sqlite` by default. The `eduMFA Web Push Tester` description identifies tester token ownership and scopes the matrix policy.
 
 Use a dedicated eduMFA test instance with [eduPUSH enrollment policies and Firebase configured](https://edumfa.readthedocs.io/en/latest/tokens/tokentypes/edupush.html). Give the service account permission to authenticate through `/auth`, enroll, list and delete test tokens, trigger challenges, and read token challenges. Set `EDUMFA_TEST_REALM` if the service account is in a named realm. The phone connects to the registration URL in the QR code, so use an address it can reach.

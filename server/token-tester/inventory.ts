@@ -34,7 +34,10 @@ export function openInventory(path: string) {
         importToken(token: InventoryToken) {
             importToken.run(token.serial, token.description, token.expiresAt);
         },
-        reserve(token: InventoryToken, capacity: number) {
+        reserve(token: InventoryToken, capacity?: number) {
+            if (capacity === undefined) {
+                return importToken.run(token.serial, token.description, token.expiresAt).changes === 1;
+            }
             return (
                 reserve.run(token.serial, token.description, token.expiresAt, capacity, token.description).changes === 1
             );

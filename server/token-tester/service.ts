@@ -31,12 +31,13 @@ type Config = {
     maxTokens: number;
     tokenLifetimeMs: number;
     passkeyAccount?: PasskeyAccount;
+    disableLimits?: boolean;
 };
 
 export function createTesterService(config: Config) {
     const upstream = eduMfaSession(config.instanceUrl, config.username, config.password, config.realm);
     const inventory = openInventory(config.databasePath);
-    const traffic = createTrafficLimits();
+    const traffic = createTrafficLimits(config.disableLimits);
     const writing = new Set<string>();
     const passkeyTransactions = new Map<string, string>();
     const passkeyChallenges = new Map<string, {id: string; expiresAt: number}>();
@@ -258,7 +259,8 @@ export function createTesterService(config: Config) {
                     ) {
                         return error("Enter one character for each requested cell.", 400);
                     }
-                    if (challenges >= 30) return error("Verification is busy. Try again in a minute.", 429);
+                    if (!config.disableLimits && challenges >= 30)
+                        return error("Verification is busy. Try again in a minute.", 429);
                     challenges++;
                     indexedChallenges.delete(serial);
                     return json(
@@ -276,17 +278,18 @@ export function createTesterService(config: Config) {
                     if (body.length > 256 || !code || !/^[0-9]{6}$/.test(code)) {
                         return error("Enter a six-digit code.", 400);
                     }
-                    if (challenges >= 30) return error("Verification is busy. Try again in a minute.", 429);
+                    if (!config.disableLimits && challenges >= 30)
+                        return error("Verification is busy. Try again in a minute.", 429);
                     challenges++;
                     return json(await upstream((connection) => verifyTotp(connection, serial, code)));
                 }
                 for (const [token, until] of challenged) {
                     if (until <= now) challenged.delete(token);
                 }
-                if (challenges >= 30 || challenged.has(serial))
+                if (!config.disableLimits && (challenges >= 30 || challenged.has(serial)))
                     return error("Wait before sending another challenge.", 429);
                 challenges++;
-                challenged.set(serial, now + 30_000);
+                if (!config.disableLimits) challenged.set(serial, now + 30_000);
                 if (passkeyAction === "challenge" && passkeyAccount) {
                     const challenge = await upstream((connection) =>
                         triggerPasskeyChallenge(connection, config.origin, passkeyAccount, serial),
@@ -301,7 +304,8 @@ export function createTesterService(config: Config) {
                 }
                 return json(await upstream((connection) => triggerChallenge(connection, serial)));
             }
-            if (enrollments >= 10) return error("Enrollment is busy. Try again in a minute.", 429);
+            if (!config.disableLimits && enrollments >= 10)
+                return error("Enrollment is busy. Try again in a minute.", 429);
             const prefix = passkey
                 ? "WAN"
                 : enrollmentType === "indexedsecret"
@@ -311,7 +315,12 @@ export function createTesterService(config: Config) {
                     : "EDUPT";
             const newSerial = prefix + randomBytes(12).toString("hex").toUpperCase();
             const expiresAt = Math.floor((now + config.tokenLifetimeMs) / 60_000) * 60_000;
-            if (!inventory.reserve({serial: newSerial, description, expiresAt}, config.maxTokens)) {
+            if (
+                !inventory.reserve(
+                    {serial: newSerial, description, expiresAt},
+                    config.disableLimits ? undefined : config.maxTokens,
+                )
+            ) {
                 return error(
                     "Test token capacity reached. Each browser can keep up to three tokens. Remove a token or try again later.",
                     429,
