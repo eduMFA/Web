@@ -21,7 +21,7 @@ msgstr "© 2024 eduMFA. Alle Rechte vorbehalten."
 #. js-lingui-explicit-id
 #: src/app/page.tsx
 msgid "HomePage.featuresContent"
-msgstr "<0><1>Unterstützung von Multi-Faktor-Authentifizierung für mehr Sicherheit</1><2>Tiefe Integration mit Shibboleth für akademische und Forschungsumgebungen</2><3>Unterstützung für moderne Authentifizierungsmethoden, einschließlich Passkeys</3><4>Einfacher Migrationspfad von privacyIDEA und anderen Authentifizierungssystemen</4><5>Kontinuierliche Entwicklung auf der Grundlage der Anforderungen der wissenschaftlichen Gemeinschaft</5><6>Konzentration auf die Verwendung und Pflege aktueller Softwarekomponenten</6><7>Unterstützung für die neuesten Python-Versionen (derzeit Python {minPyVersion} bis {maxPyVersion})</7><8>Offizielle Unterstützung für die Bereitstellung von Containern, die eine nahtlose Skalierung in Kubernetes-Clustern ermöglicht</8><9>eduMFA Authenticator App für Push-Benachrichtigungen</9></0>"
+msgstr "<0><1>Unterstützung von Multi-Faktor-Authentifizierung für mehr Sicherheit</1><2>Tiefe Integration mit Shibboleth für akademische und Forschungsumgebungen</2><3>Unterstützung für moderne Authentifizierungsmethoden, einschließlich Passkeys</3><4>Einfacher Migrationspfad von privacyIDEA und anderen Authentifizierungssystemen</4><5>Kontinuierliche Entwicklung auf der Grundlage der Anforderungen der wissenschaftlichen Gemeinschaft</5><6>Konzentration auf die Verwendung und Pflege aktueller Softwarekomponenten</6><7>Unterstützung für die neuesten Python-Versionen (derzeit Python {minPyVersion} bis {maxPyVersion})</7><8>Offizielle Unterstützung für die Bereitstellung von Containern, die eine nahtlose Skalierung in Kubernetes-Clustern ermöglicht</8><9>eduMFA Push App für Push-Benachrichtigungen</9></0>"
 
 #. js-lingui-explicit-id
 #: src/app/page.tsx
@@ -108,10 +108,6 @@ msgstr "Lade eine Kopie herunter, bevor du die Matrix schließt. Sie wird nur be
 msgid "Download PDF"
 msgstr "PDF herunterladen"
 
-#: src/app/token-tester/token-tester.tsx
-msgid "eduMFA Authenticator review"
-msgstr "eduMFA Authenticator prüfen"
-
 #. js-lingui-explicit-id
 #: src/app/page.tsx
 msgid "HomePage.supportContent"
@@ -126,6 +122,10 @@ msgstr "eduMFA ist ein umfassendes Authentifizierungssystem, das bestehende Anwe
 #: src/app/page.tsx
 msgid "HomePage.reasonContent"
 msgstr "eduMFA bietet robusten Schutz gegen Hackerangriffe für IT-Dienste in akademischen Netzwerken und darüber hinaus. Durch die Ermöglichung von Multi-Faktor-Authentifizierung macht es traditionelle Benutzername-Passwort-Kombinationen überflüssig. Die „Passkeys“-Methode, ein Hauptaugenmerk von eduMFA, speichert sicher Authentifizierungsschlüssel, die nur durch zusätzliche Methoden wie biometrische Scans oder PINs zugänglich sind. Dieser Ansatz bietet starken Widerstand gegen Phishing-Angriffe, ermöglicht die Synchronisierung zwischen kompatiblen Geräten und bietet eine nahtlose Benutzererfahrung ohne Kompromisse bei der Sicherheit.<0/><1/>eduMFA ist bereits an mehreren Universitäten in Europa im Einsatz, darunter Institutionen in Deutschland, der Tschechischen Republik und Norwegen. eduMFA wird kontinuierlich weiterentwickelt, um den dynamischen Anforderungen der wissenschaftlichen und breiteren IT-Gemeinschaft gerecht zu werden. Die Verpflichtung, aktuelle Software zu verwenden, stellt sicher, dass die Benutzer immer Zugang zu den neuesten Sicherheitsfunktionen und Verbesserungen haben."
+
+#: src/app/token-tester/token-tester.tsx
+msgid "eduMFA Push review"
+msgstr "eduMFA Push prüfen"
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Enroll a test token, then verify it with eduMFA."
@@ -152,8 +152,8 @@ msgid "Enroll TOTP token"
 msgstr "TOTP-Token registrieren"
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Enroll with eduMFA Authenticator"
-msgstr "Mit eduMFA Authenticator registrieren"
+msgid "Enroll with eduMFA Push"
+msgstr "Mit eduMFA Push registrieren"
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Enroll with your authenticator app"
@@ -244,8 +244,8 @@ msgid "Open authenticator app"
 msgstr "Authenticator-App öffnen"
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Open eduMFA Authenticator"
-msgstr "eduMFA Authenticator öffnen"
+msgid "Open eduMFA Push"
+msgstr "eduMFA Push öffnen"
 
 #. js-lingui-explicit-id
 #: src/app/page.tsx
@@ -278,8 +278,8 @@ msgid "OrganizationBox.phaseProd"
 msgstr "Produktion"
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Push authentication sends a request to your phone for approval or rejection in eduMFA Authenticator."
-msgstr "Bei der Push-Authentifizierung erhältst du eine Anfrage auf deinem Smartphone, die du in eduMFA Authenticator bestätigen oder ablehnen kannst."
+msgid "Push authentication sends a request to your phone for approval or rejection in eduMFA Push."
+msgstr "Bei der Push-Authentifizierung erhältst du eine Anfrage auf deinem Smartphone, die du in eduMFA Push bestätigen oder ablehnen kannst."
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Push token"
@@ -310,8 +310,8 @@ msgid "Scan the QR code, or open the enrollment link on the device with your aut
 msgstr "Scanne den QR-Code oder öffne den Registrierungslink auf dem Gerät mit deiner Authenticator-App."
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Select Enroll push token below. Scan the QR code with eduMFA Authenticator, or open the enrollment link on the review device. Allow notifications when prompted. This page updates when enrollment completes."
-msgstr "Wähle unten „Push-Token registrieren“. Scanne den QR-Code mit eduMFA Authenticator oder öffne den Registrierungslink auf dem Prüfgerät. Erlaube Mitteilungen, wenn du dazu aufgefordert wirst. Diese Seite aktualisiert sich, sobald die Registrierung abgeschlossen ist."
+msgid "Select Enroll push token below. Scan the QR code with eduMFA Push, or open the enrollment link on the review device. Allow notifications when prompted. This page updates when enrollment completes."
+msgstr "Wähle unten „Push-Token registrieren“. Scanne den QR-Code mit eduMFA Push oder öffne den Registrierungslink auf dem Prüfgerät. Erlaube Mitteilungen, wenn du dazu aufgefordert wirst. Diese Seite aktualisiert sich, sobald die Registrierung abgeschlossen ist."
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Select Send challenge on the enrolled token. Open the notification on the review device and approve the request. This page displays Challenge accepted."
@@ -379,8 +379,8 @@ msgid "TOTP token"
 msgstr "TOTP-Token"
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Use eduMFA Authenticator on the review device. Keep this page open to see the result."
-msgstr "Verwende eduMFA Authenticator auf dem Prüfgerät. Lass diese Seite geöffnet, um das Ergebnis zu sehen."
+msgid "Use eduMFA Push on the review device. Keep this page open to see the result."
+msgstr "Verwende eduMFA Push auf dem Prüfgerät. Lass diese Seite geöffnet, um das Ergebnis zu sehen."
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Verify code"

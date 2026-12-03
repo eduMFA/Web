@@ -49,9 +49,7 @@ type TesterAction = TokenType | "refresh" | "load";
 const enrollmentOptions = {
     push: {
         description: (
-            <Trans>
-                Push authentication sends a request to your phone for approval or rejection in eduMFA Authenticator.
-            </Trans>
+            <Trans>Push authentication sends a request to your phone for approval or rejection in eduMFA Push.</Trans>
         ),
         action: <Trans>Enroll push token</Trans>,
     },
@@ -111,7 +109,7 @@ function EnrollmentLink({url, type}: {url: string; type: "push" | "totp"}) {
             </p>
             <div className="flex flex-wrap items-center gap-3">
                 <Link href={url}>
-                    {type === "push" ? <Trans>Open eduMFA Authenticator</Trans> : <Trans>Open authenticator app</Trans>}
+                    {type === "push" ? <Trans>Open eduMFA Push</Trans> : <Trans>Open authenticator app</Trans>}
                 </Link>
                 <Button variant="secondary" onPress={copyLink}>
                     <Trans>Copy enrollment link</Trans>
@@ -649,14 +647,12 @@ function TokenList({
                         <Trans>Testing push notifications</Trans>
                     </h2>
                     <p className="mt-2 text-sm text-muted">
-                        <Trans>
-                            Use eduMFA Authenticator on the review device. Keep this page open to see the result.
-                        </Trans>
+                        <Trans>Use eduMFA Push on the review device. Keep this page open to see the result.</Trans>
                     </p>
                     <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm leading-relaxed">
                         <li>
                             <Trans>
-                                Select Enroll push token below. Scan the QR code with eduMFA Authenticator, or open the
+                                Select Enroll push token below. Scan the QR code with eduMFA Push, or open the
                                 enrollment link on the review device. Allow notifications when prompted. This page
                                 updates when enrollment completes.
                             </Trans>
@@ -758,7 +754,7 @@ function TokenList({
                                 {qr.type === "totp" ? (
                                     <Trans>Enroll with your authenticator app</Trans>
                                 ) : (
-                                    <Trans>Enroll with eduMFA Authenticator</Trans>
+                                    <Trans>Enroll with eduMFA Push</Trans>
                                 )}
                             </h2>
                             <p className="mt-1 font-mono text-sm">{qr.serial}</p>
@@ -831,7 +827,7 @@ export function TokenTester({
                 className={`mx-auto w-full grow px-4 py-8 sm:px-6 sm:py-10 ${reviewMode ? "max-w-3xl" : "max-w-6xl"}`}
             >
                 <h1 className="text-3xl font-bold">
-                    {reviewMode ? <Trans>eduMFA Authenticator review</Trans> : <Trans>Token tester</Trans>}
+                    {reviewMode ? <Trans>eduMFA Push review</Trans> : <Trans>Token tester</Trans>}
                 </h1>
                 <p className="mt-2 mb-8 text-muted">
                     <Trans>Enroll a test token, then verify it with eduMFA.</Trans>
