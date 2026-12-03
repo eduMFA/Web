@@ -182,18 +182,30 @@ export async function enrollToken(
             validity_period_end: new Date(expiresAt).toISOString().slice(0, 16) + "+0000",
         }),
     });
-    const image = object(type === "totp" ? detail?.googleurl : detail?.pushurl)?.img;
+    const enrollment = object(type === "totp" ? detail?.googleurl : detail?.pushurl);
+    const image = enrollment?.img;
+    const url = enrollment?.value;
     if (
         value !== true ||
         detail?.serial !== serial ||
         typeof image !== "string" ||
+        typeof url !== "string" ||
         !/^data:image\/png;base64,[\w+/=]+$/.test(image)
     ) {
         throw new Error(
             "eduMFA did not return an enrollment QR code. Refresh the list to check whether it created a token.",
         );
     }
-    return {serial, image};
+    const parsedUrl = new URL(url);
+    const compatible =
+        type === "totp"
+            ? parsedUrl.protocol === "otpauth:" && parsedUrl.hostname === "totp"
+            : (parsedUrl.protocol === "edumfa-push:" && parsedUrl.hostname === "edumfa") ||
+              (parsedUrl.protocol === "otpauth:" && parsedUrl.hostname === "pipush");
+    if (!compatible) {
+        throw new Error("eduMFA did not return a compatible enrollment link.");
+    }
+    return {serial, image, url};
 }
 
 export async function verifyTotp(connection: Connection, serial: string, code: string): Promise<boolean> {

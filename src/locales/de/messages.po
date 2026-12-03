@@ -68,12 +68,12 @@ msgid "Challenge expired"
 msgstr "Push-Anfrage abgelaufen"
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Close matrix"
-msgstr "Matrix schließen"
+msgid "Close enrollment"
+msgstr "Registrierung schließen"
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Close QR code"
-msgstr "QR-Code schließen"
+msgid "Close matrix"
+msgstr "Matrix schließen"
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Code accepted"
@@ -82,6 +82,14 @@ msgstr "Code bestätigt"
 #: src/app/token-tester/token-tester.tsx
 msgid "Code rejected"
 msgstr "Code abgelehnt"
+
+#: src/app/token-tester/token-tester.tsx
+msgid "Copy enrollment link"
+msgstr "Registrierungslink kopieren"
+
+#: src/app/token-tester/token-tester.tsx
+msgid "Could not copy the link. Copy it using your browser’s link menu."
+msgstr "Der Link konnte nicht kopiert werden. Kopiere ihn über das Link-Menü deines Browsers."
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Could not download the matrix. Try again."
@@ -144,6 +152,14 @@ msgid "Enroll TOTP token"
 msgstr "TOTP-Token registrieren"
 
 #: src/app/token-tester/token-tester.tsx
+msgid "Enroll with eduMFA Authenticator"
+msgstr "Mit eduMFA Authenticator registrieren"
+
+#: src/app/token-tester/token-tester.tsx
+msgid "Enroll with your authenticator app"
+msgstr "Mit deiner Authenticator-App registrieren"
+
+#: src/app/token-tester/token-tester.tsx
 msgid "Enrolled"
 msgstr "Registriert"
 
@@ -192,10 +208,6 @@ msgstr "Indexed Secret verwendet eine gemeinsame Zeichenmatrix. Jede Challenge f
 msgid "HomePage.installTitle"
 msgstr "Installation"
 
-#: src/app/token-tester/token-tester.tsx
-msgid "Keep this page open on a computer and use eduMFA Authenticator on the review device."
-msgstr "Lass diese Seite auf einem Computer geöffnet und verwende eduMFA Authenticator auf dem Prüfgerät."
-
 #. js-lingui-explicit-id
 #: src/app/page.tsx
 msgid "HomePage.featuresTitle"
@@ -205,6 +217,10 @@ msgstr "Wesentliche Merkmale und Ziele"
 #: src/components/OrganizationBox.tsx
 msgid "OrganizationBox.lastUpdated"
 msgstr "Zuletzt aktualisiert"
+
+#: src/app/token-tester/token-tester.tsx
+msgid "Link copied"
+msgstr "Link kopiert"
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Loading test tokens…"
@@ -222,6 +238,14 @@ msgstr "Zeichen aus der Matrix"
 #: src/app/token-tester/token-tester.tsx
 msgid "No test tokens yet."
 msgstr "Noch keine Test-Token vorhanden."
+
+#: src/app/token-tester/token-tester.tsx
+msgid "Open authenticator app"
+msgstr "Authenticator-App öffnen"
+
+#: src/app/token-tester/token-tester.tsx
+msgid "Open eduMFA Authenticator"
+msgstr "eduMFA Authenticator öffnen"
 
 #. js-lingui-explicit-id
 #: src/app/page.tsx
@@ -282,16 +306,12 @@ msgid "Retry status check"
 msgstr "Status erneut prüfen"
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Scan with eduMFA Authenticator"
-msgstr "Mit eduMFA Authenticator scannen"
+msgid "Scan the QR code, or open the enrollment link on the device with your authenticator app."
+msgstr "Scanne den QR-Code oder öffne den Registrierungslink auf dem Gerät mit deiner Authenticator-App."
 
 #: src/app/token-tester/token-tester.tsx
-msgid "Scan with your authenticator app"
-msgstr "Mit Ihrer Authenticator-App scannen"
-
-#: src/app/token-tester/token-tester.tsx
-msgid "Select Enroll push token below. In eduMFA Authenticator, scan the QR code and allow notifications when prompted. This page updates when enrollment completes."
-msgstr "Wähle unten „Push-Token registrieren“. Scanne den QR-Code mit eduMFA Authenticator und erlaube Mitteilungen, wenn du dazu aufgefordert wirst. Diese Seite aktualisiert sich, sobald die Registrierung abgeschlossen ist."
+msgid "Select Enroll push token below. Scan the QR code with eduMFA Authenticator, or open the enrollment link on the review device. Allow notifications when prompted. This page updates when enrollment completes."
+msgstr "Wähle unten „Push-Token registrieren“. Scanne den QR-Code mit eduMFA Authenticator oder öffne den Registrierungslink auf dem Prüfgerät. Erlaube Mitteilungen, wenn du dazu aufgefordert wirst. Diese Seite aktualisiert sich, sobald die Registrierung abgeschlossen ist."
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Select Send challenge on the enrolled token. Open the notification on the review device and approve the request. This page displays Challenge accepted."
@@ -357,6 +377,10 @@ msgstr "TOTP erzeugt kurzzeitig gültige, sechsstellige Codes in einer Authentic
 #: src/app/token-tester/token-tester.tsx
 msgid "TOTP token"
 msgstr "TOTP-Token"
+
+#: src/app/token-tester/token-tester.tsx
+msgid "Use eduMFA Authenticator on the review device. Keep this page open to see the result."
+msgstr "Verwende eduMFA Authenticator auf dem Prüfgerät. Lass diese Seite geöffnet, um das Ergebnis zu sehen."
 
 #: src/app/token-tester/token-tester.tsx
 msgid "Verify code"

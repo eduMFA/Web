@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState, type FormEvent} from "react";
 import Image from "next/image";
-import {Button} from "@heroui/react";
+import {Button, Link} from "@heroui/react";
 import {Trans, useLingui} from "@lingui/react/macro";
 import {Footer} from "@/components/Footer";
 import {NavigationBar} from "@/components/NavigationBar";
@@ -90,6 +90,45 @@ function errorMessage(error: unknown) {
 function focusHeading(heading: HTMLHeadingElement | null) {
     heading?.focus({preventScroll: true});
     heading?.scrollIntoView({block: "nearest"});
+}
+
+function EnrollmentLink({url, type}: {url: string; type: "push" | "totp"}) {
+    const [copyStatus, setCopyStatus] = useState<"copied" | "failed">();
+
+    async function copyLink() {
+        try {
+            await navigator.clipboard.writeText(url);
+            setCopyStatus("copied");
+        } catch {
+            setCopyStatus("failed");
+        }
+    }
+
+    return (
+        <div className="mt-4">
+            <p className="mb-3 text-sm text-muted">
+                <Trans>Scan the QR code, or open the enrollment link on the device with your authenticator app.</Trans>
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+                <Link href={url}>
+                    {type === "push" ? <Trans>Open eduMFA Authenticator</Trans> : <Trans>Open authenticator app</Trans>}
+                </Link>
+                <Button variant="secondary" onPress={copyLink}>
+                    <Trans>Copy enrollment link</Trans>
+                </Button>
+                {copyStatus === "copied" && (
+                    <span className="text-sm text-muted" role="status">
+                        <Trans>Link copied</Trans>
+                    </span>
+                )}
+            </div>
+            {copyStatus === "failed" && (
+                <p className="mt-2 text-sm text-danger" role="alert">
+                    <Trans>Could not copy the link. Copy it using your browser’s link menu.</Trans>
+                </p>
+            )}
+        </div>
+    );
 }
 
 function IndexedSecretMatrix({enrollment, onClose}: {enrollment: IndexedEnrollment; onClose: () => void}) {
@@ -611,14 +650,15 @@ function TokenList({
                     </h2>
                     <p className="mt-2 text-sm text-muted">
                         <Trans>
-                            Keep this page open on a computer and use eduMFA Authenticator on the review device.
+                            Use eduMFA Authenticator on the review device. Keep this page open to see the result.
                         </Trans>
                     </p>
                     <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm leading-relaxed">
                         <li>
                             <Trans>
-                                Select Enroll push token below. In eduMFA Authenticator, scan the QR code and allow
-                                notifications when prompted. This page updates when enrollment completes.
+                                Select Enroll push token below. Scan the QR code with eduMFA Authenticator, or open the
+                                enrollment link on the review device. Allow notifications when prompted. This page
+                                updates when enrollment completes.
                             </Trans>
                         </li>
                         <li>
@@ -716,15 +756,15 @@ function TokenList({
                         <div>
                             <h2 className="scroll-mt-20 font-semibold" ref={focusHeading} tabIndex={-1}>
                                 {qr.type === "totp" ? (
-                                    <Trans>Scan with your authenticator app</Trans>
+                                    <Trans>Enroll with your authenticator app</Trans>
                                 ) : (
-                                    <Trans>Scan with eduMFA Authenticator</Trans>
+                                    <Trans>Enroll with eduMFA Authenticator</Trans>
                                 )}
                             </h2>
                             <p className="mt-1 font-mono text-sm">{qr.serial}</p>
                         </div>
                         <Button variant="ghost" onPress={() => closeEnrollment(qr.type)}>
-                            <Trans>Close QR code</Trans>
+                            <Trans>Close enrollment</Trans>
                         </Button>
                     </div>
                     <Image
@@ -735,6 +775,7 @@ function TokenList({
                         height={256}
                         unoptimized
                     />
+                    <EnrollmentLink key={qr.serial} url={qr.url} type={qr.type} />
                 </section>
             )}
             {matrix && <IndexedSecretMatrix enrollment={matrix} onClose={() => closeEnrollment("indexedsecret")} />}

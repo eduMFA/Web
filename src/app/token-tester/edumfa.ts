@@ -5,7 +5,7 @@ export type TestToken = {
     type?: "push" | "passkey" | "totp" | "indexedsecret";
 };
 export type ChallengeStatus = "pending" | "accepted" | "declined" | "expired";
-export type Enrollment = {serial: string; image: string};
+export type Enrollment = {serial: string; image: string; url: string};
 export type IndexedEnrollment = {serial: string; secret: string};
 export type IndexedChallenge = {id: string; positions: number[]};
 export type Connection = {url: string; key: string};
