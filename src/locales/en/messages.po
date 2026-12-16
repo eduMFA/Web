@@ -21,12 +21,37 @@ msgstr "© 2026 eduMFA. All rights reserved."
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.featuresContent"
-msgstr "<0><1>Multi-factor authentication support for enhanced security</1><2>Deep integration with Shibboleth for academic and research environments</2><3>Support for modern authentication methods, including Passkeys</3><4>Easy migration path from privacyIDEA and other authentication systems</4><5>Continuous development based on the scientific community's requirements</5><6>Focus on using and maintaining up-to-date, current software components</6><7>Support for the latest Python versions (currently Python {minPyVersion} to {maxPyVersion})</7><8>Official support for container deployment, enabling seamless scaling in Kubernetes clusters</8><9>eduMFA Authenticator App for push notifications</9></0>"
+msgstr "<0><1>Multi-factor authentication support for enhanced security</1><2>Deep integration with Shibboleth for academic and research environments</2><3>Support for modern authentication methods, including Passkeys</3><4>Easy migration path from privacyIDEA and other authentication systems</4><5>Continuous development based on the scientific community's requirements</5><6>Focus on using and maintaining up-to-date, current software components</6><7>Support for the latest Python versions (currently Python {minPyVersion} to {maxPyVersion})</7><8>Official support for container deployment, enabling seamless scaling in Kubernetes clusters</8><9>eduMFA Push app for sign-in requests</9></0>"
+
+#. js-lingui-explicit-id
+#: src/app/[locale]/page.tsx
+msgid "HomePage.orgFooter"
+msgstr "<0>Add, update, or remove your organization listing<1/></0>."
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.install"
+msgstr "<0>Install eduMFA Push</0> alongside eduMFA Authenticator. If your institution uses push notifications, allow them in the new app."
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.aboutTitle"
 msgstr "About eduMFA"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.migrationTitle"
+msgstr "Already using eduMFA Authenticator?"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.apkDownload"
+msgstr "Android APK download (beta)"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.intro"
+msgstr "Approve or deny sign-in requests from your institution right on your phone."
 
 #. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
@@ -39,9 +64,39 @@ msgid "OrganizationBox.userCount"
 msgstr "Approx. Users:"
 
 #. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqTransferQuestion"
+msgstr "Can I transfer my existing tokens?"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqPlayServicesQuestion"
+msgstr "Can I use Android without Google Play Services?"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqNotificationAnswer"
+msgstr "Check that notifications are enabled for eduMFA Push in your phone’s settings. While the sign-in is still pending, open the app and pull down to refresh if your institution allows it."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.operatorsIntro"
+msgstr "Choose how the app will receive sign-in requests, then configure the eduPUSH enrollment policy and test it with a user account."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqUnexpectedAnswer"
+msgstr "Deny the request in the app. If unexpected requests keep arriving, contact your institution’s IT help desk."
+
+#. js-lingui-explicit-id
 #: src/components/NavigationBar.tsx
 msgid "NavigationBar.documentation"
 msgstr "Documentation"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqTransferAnswer"
+msgstr "Each account needs a new eduPUSH token. Generate a fresh setup QR code through your institution’s portal and enroll it in eduMFA Push."
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
@@ -59,14 +114,75 @@ msgid "HomePage.reasonContent"
 msgstr "eduMFA provides robust protection against hacking attacks for IT services in academic networks and beyond. By enabling multi-factor authentication, it renders traditional username-password combinations obsolete. The 'Passkeys' method, a key focus of eduMFA, securely stores authentication keys, accessible only through additional methods like biometric scans or PINs. This approach offers strong resistance to phishing attacks, allows synchronization between compatible devices, and delivers a seamless user experience without compromising on security.<0/><1/>Already in use at several universities across Europe, including institutions in Germany, Czech Republic, and Norway, eduMFA is continuously evolving to meet the dynamic needs of the scientific and broader IT community. Its commitment to using current, up-to-date software ensures that users always have access to the latest security features and improvements."
 
 #. js-lingui-explicit-id
+#: src/components/NavigationBar.tsx
+msgid "NavigationBar.push"
+msgstr "eduMFA Push"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.documentation"
+msgstr "eduPUSH documentation"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.firebaseAccess"
+msgstr "Email <0>support@gwdg.de</0> to request the Firebase JSON configuration for eduMFA Push. Include your institution’s name and mention that you’re setting up an eduMFA server."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.operatorsEnrollment"
+msgstr "Enable enrollment for the <0>edupush</0> token type in the user policy."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqNewPhoneAnswer"
+msgstr "Enroll a new token from your institution’s portal and test a sign-in on the new phone before removing the old token. If you’ve lost access to the old phone, use another sign-in method or contact your IT help desk."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.operatorsTest"
+msgstr "Enroll a test token from the portal and approve a sign-in using the delivery mode you configured."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.operatorsEnrollmentTitle"
+msgstr "Enroll and test"
+
+#. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
 msgid "OrganizationBox.phaseEval"
 msgstr "Evaluation"
 
 #. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.firebaseDocs"
+msgstr "Firebase provider documentation"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.operatorsTitle"
+msgstr "For eduMFA server operators"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqTitle"
+msgstr "Frequently asked questions"
+
+#. js-lingui-explicit-id
 #: src/components/NavigationBar.tsx
 msgid "NavigationBar.github"
 msgstr "GitHub"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqNewPhoneQuestion"
+msgstr "How do I set up a new phone?"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.intro"
+msgstr "If you use the legacy eduMFA Authenticator, enroll a new eduPUSH token for each account you use in the app."
 
 #. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
@@ -79,14 +195,29 @@ msgid "Footer.imprint"
 msgstr "Imprint"
 
 #. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.setupApp"
+msgstr "In eduMFA Push, tap <0>Add token</0> and scan the code. Enable notifications to receive sign-in requests on your phone."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.setupPortal"
+msgstr "In your institution’s MFA portal, add an eduPUSH token to get a setup QR code."
+
+#. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.installTitle"
 msgstr "Installation"
 
 #. js-lingui-explicit-id
-#: src/app/[locale]/page.tsx
-msgid "HomePage.orgFooter"
-msgstr "<0>Add, update, or remove your organization listing<1/></0>."
+#: src/components/PushMigration.tsx
+msgid "PushMigration.keepOldApp"
+msgstr "Keep eduMFA Authenticator installed until you’ve confirmed that you can sign in to every account with eduMFA Push."
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.verify"
+msgstr "Keep your portal session open and test a separate sign-in. Select your new token if prompted and approve the request in eduMFA Push. Repeat for every account you use in the old app."
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
@@ -99,9 +230,34 @@ msgid "OrganizationBox.lastUpdated"
 msgstr "Last updated"
 
 #. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqQrAnswer"
+msgstr "Look for eduPUSH under the MFA or security settings in your institution’s portal. If it’s missing, ask your IT help desk whether eduPUSH is available for your account."
+
+#. js-lingui-explicit-id
 #: src/components/NavigationBar.tsx
 msgid "NavigationBar.mailingList"
 msgstr "Mailing List"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.stepsTitle"
+msgstr "Move your accounts"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.retire"
+msgstr "Once all accounts work in eduMFA Push, follow your institution’s instructions for removing the old tokens from its portal. You can then uninstall eduMFA Authenticator."
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqQrAnswer"
+msgstr "Open eduMFA Push directly and scan the setup code from Add token. If enrollment has expired, generate a fresh code in the portal."
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqSamePhoneAnswer"
+msgstr "Open the portal on another device to scan the code, or use Upload QR Code in eduMFA Push to select an image of the code. Keep the image private and delete it after enrollment."
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
@@ -109,9 +265,64 @@ msgid "HomePage.orgTitle"
 msgstr "Organizations Using eduMFA"
 
 #. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.pollingTitle"
+msgstr "Poll-only setup"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.privacy"
+msgstr "Privacy policy"
+
+#. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
 msgid "OrganizationBox.phaseProd"
 msgstr "Production"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.firebaseTitle"
+msgstr "Push notifications via GWDG"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.migrationLink"
+msgstr "Read the migration guide"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.operatorsRegistration"
+msgstr "Set <0>edupush_registration_url</0> to the HTTPS URL your users’ phones can reach, typically ending in <1>/ttype/edupush</1>."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.migrationIntro"
+msgstr "Set up and test your new tokens before removing the old app."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.usersTitle"
+msgstr "Set up eduMFA Push"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.enroll"
+msgstr "Sign in to your institution’s MFA portal using your existing token or another sign-in method. Start a new eduPUSH enrollment, then open eduMFA Push, tap <0>Add token</0>, and scan the setup QR code."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.sourceCode"
+msgstr "Source code"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqExpiredAnswer"
+msgstr "Start a new enrollment in your institution’s portal and scan the new QR code in eduMFA Push."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.firebaseGateway"
+msgstr "Store the JSON on the eduMFA server, add a Firebase provider under SMS Gateways, and select that provider in <0>edupush_firebase_configuration</0>."
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
@@ -119,9 +330,19 @@ msgid "HomePage.supportTitle"
 msgstr "Support and Development"
 
 #. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.title"
+msgstr "Switch to eduMFA Push"
+
+#. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
 msgid "OrganizationBox.phaseTest"
 msgstr "Test"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.setupTest"
+msgstr "Test a sign-in and approve it in the app."
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
@@ -129,11 +350,76 @@ msgid "HomePage.installContent"
 msgstr "The system is written in Python, uses Flask as the web framework, and an SQL database as the datastore. Installation is straightforward, providing a lean installation process.<0/><1/>You can learn more about the installation process in the <2>documentation<3/></2>."
 
 #. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.pollingSetup"
+msgstr "To run eduPUSH without Firebase, set <0>edupush_firebase_configuration</0> to <1>poll only</1> and set <2>edupush_allow_polling</2> to <3>allow</3> for the intended users."
+
+#. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
 msgid "OrganizationBox.tokenTypes"
 msgstr "Token Types:"
 
 #. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqAccessAnswer"
+msgstr "Use another sign-in method if your institution offers one. If you can’t sign in, contact your IT help desk to recover access and enroll a new token."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.pollingExperience"
+msgstr "Users open eduMFA Push during sign-in or pull down to check for requests."
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqQrQuestion"
+msgstr "What if I can’t find a setup QR code?"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqUnexpectedQuestion"
+msgstr "What if I didn’t start the sign-in?"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqNotificationQuestion"
+msgstr "What if I don’t get a notification?"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqAccessQuestion"
+msgstr "What if I’ve already lost access to the old app?"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqUnavailableQuestion"
+msgstr "What if my portal won’t let me add another token?"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqExpiredQuestion"
+msgstr "What if my QR code has expired?"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqQrQuestion"
+msgstr "What if the old app says the token requires eduMFA Push?"
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqSamePhoneQuestion"
+msgstr "What if the QR code is on the phone I’m setting up?"
+
+#. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.reasonTitle"
 msgstr "Why Choose eduMFA?"
+
+#. js-lingui-explicit-id
+#: src/components/PushSplash.tsx
+msgid "PushPage.faqPlayServicesAnswer"
+msgstr "Yes, if your institution allows polling. Open eduMFA Push during sign-in and pull down to check for requests manually."
+
+#. js-lingui-explicit-id
+#: src/components/PushMigration.tsx
+msgid "PushMigration.faqUnavailableAnswer"
+msgstr "Your institution may limit how many tokens you can enroll. Contact your IT help desk for its migration process before removing your working token."
