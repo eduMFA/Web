@@ -62,7 +62,7 @@ export default function Home() {
                                     Official support for container deployment, enabling seamless scaling in Kubernetes
                                     clusters
                                 </li>
-                                <li>eduMFA Authenticator App for push notifications</li>
+                                <li>eduMFA Push app for sign-in requests</li>
                             </ul>
                         </Trans>
                     </div>

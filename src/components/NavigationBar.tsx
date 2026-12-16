@@ -4,12 +4,17 @@ import Image from "next/image";
 import {useLingui} from "@lingui/react/macro";
 import {msg} from "@lingui/core/macro";
 
-export const NavigationBar: React.FC = () => {
-    const {t} = useLingui();
+export const NavigationBar: React.FC<{isPushPage?: boolean}> = ({isPushPage = false}) => {
+    const {i18n, t} = useLingui();
 
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
     const menuLinks = [
+        {
+            label: msg({id: "NavigationBar.push", message: "eduMFA Push"}),
+            href: i18n.locale === "de" ? "/de/push/" : "/push/",
+            "aria-current": isPushPage ? ("page" as const) : undefined,
+        },
         {label: msg({id: "NavigationBar.github", message: "GitHub"}), href: "https://github.com/eduMFA/eduMFA/"},
         {
             label: msg({id: "NavigationBar.documentation", message: "Documentation"}),
@@ -19,7 +24,11 @@ export const NavigationBar: React.FC = () => {
             label: msg({id: "NavigationBar.mailingList", message: "Mailing List"}),
             href: "https://www.listserv.dfn.de/sympa/info/edumfa-users",
         },
-    ];
+    ].map(({href, ...link}) => ({
+        ...link,
+        href,
+        ...(href.startsWith("https://") && {target: "_blank", rel: "noopener noreferrer"}),
+    }));
 
     return (
         <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg">
@@ -53,11 +62,9 @@ export const NavigationBar: React.FC = () => {
                     </Link>
                 </div>
                 <ul className="ml-4 hidden items-center gap-4 sm:flex">
-                    {menuLinks.map(({label, href}) => (
+                    {menuLinks.map(({label, ...link}) => (
                         <li key={label.id}>
-                            <Link href={href} target="_blank" rel="noopener noreferrer">
-                                {t(label)}
-                            </Link>
+                            <Link {...link}>{t(label)}</Link>
                         </li>
                     ))}
                 </ul>
@@ -65,15 +72,9 @@ export const NavigationBar: React.FC = () => {
             {isMenuOpen && (
                 <div className="border-t border-separator sm:hidden">
                     <ul className="flex flex-col gap-2 p-4">
-                        {menuLinks.map(({label, href}) => (
+                        {menuLinks.map(({label, ...link}) => (
                             <li key={label.id}>
-                                <Link
-                                    href={href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="block w-full py-2"
-                                    onPress={() => setIsMenuOpen(false)}
-                                >
+                                <Link {...link} className="block w-full py-2" onPress={() => setIsMenuOpen(false)}>
                                     {t(label)}
                                 </Link>
                             </li>
