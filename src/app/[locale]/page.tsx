@@ -12,9 +12,6 @@ import {Footer} from "@/components/Footer";
 const organizations = organizationData as User[];
 
 export default function Home() {
-    const minPyVersion = "3.9";
-    const maxPyVersion = "3.13";
-
     return (
         <main className="flex flex-col min-h-screen bg-gray-100">
             <NavigationBar />
@@ -25,44 +22,53 @@ export default function Home() {
                     </h2>
                     <p className="text-gray-700">
                         <Trans id="HomePage.aboutContent">
-                            eduMFA is a comprehensive authentication system that enhances existing applications with
-                            multi-factor authentication, significantly improving security. Originally forked from
-                            privacyIDEA version 3.9.2, eduMFA has evolved into a robust solution deeply integrated with
-                            Shibboleth, making it particularly suited for academic and research environments. It
-                            supports various authentication methods, including OTP devices, challenge-response
-                            mechanisms, SSH keys, and the cutting-edge Passkeys technology.
+                            eduMFA is a self-hosted multi-factor authentication server for universities and research
+                            institutions. It adds authentication methods such as passkeys, one-time codes, and push
+                            approvals to services that institutions already run.
                             <br />
                             <br />
-                            Running on Linux and entirely open-source under the AGPLv3 license, eduMFA offers a flexible
-                            and powerful plugin system. This allows for seamless integration with various identity
-                            management systems and applications, extending its functionality to meet diverse
-                            authentication needs. All features of eduMFA can be used free of charge.
+                            The project began as a fork of privacyIDEA and is licensed under the AGPLv3.
                         </Trans>
                     </p>
                 </section>
 
                 <section className="mb-8">
                     <h2 className="text-2xl font-bold mb-4">
-                        <Trans id="HomePage.featuresTitle">Key Features and Goals</Trans>
+                        <Trans id="HomePage.featuresTitle">Key Features</Trans>
                     </h2>
                     <div className="text-gray-700">
                         <Trans id="HomePage.featuresContent">
                             <ul className="list-disc list-inside mt-2">
-                                <li>Multi-factor authentication support for enhanced security</li>
-                                <li>Deep integration with Shibboleth for academic and research environments</li>
-                                <li>Support for modern authentication methods, including Passkeys</li>
-                                <li>Easy migration path from privacyIDEA and other authentication systems</li>
-                                <li>Continuous development based on the scientific community&apos;s requirements</li>
-                                <li>Focus on using and maintaining up-to-date, current software components</li>
                                 <li>
-                                    Support for the latest Python versions (currently Python {minPyVersion} to{" "}
-                                    {maxPyVersion})
+                                    Connect eduMFA to the Shibboleth Identity Provider for campus single sign-on with
+                                    the{" "}
+                                    <Link
+                                        href="https://edumfa.readthedocs.io/en/latest/integrations/shibboleth.html"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        fudiscr plugin
+                                        <Link.Icon />
+                                    </Link>
+                                    , which supports token-based MFA and passkey sign-in
                                 </li>
+                                <li>Support for passkeys and WebAuthn security keys</li>
+                                <li>Time-based and event-based one-time passwords</li>
                                 <li>
-                                    Official support for container deployment, enabling seamless scaling in Kubernetes
-                                    clusters
+                                    Approve or deny eduPUSH sign-in requests with the{" "}
+                                    <Link
+                                        href="https://edumfa.readthedocs.io/en/latest/tokens/tokentypes/edupush.html"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        eduMFA Authenticator
+                                        <Link.Icon />
+                                    </Link>{" "}
+                                    for Android and iOS
                                 </li>
-                                <li>eduMFA Authenticator App for push notifications</li>
+                                <li>Integration with existing user directories such as LDAP</li>
+                                <li>A web interface for token administration and self-service enrollment</li>
+                                <li>A REST API for integrating applications</li>
                             </ul>
                         </Trans>
                     </div>
@@ -70,23 +76,49 @@ export default function Home() {
 
                 <section className="mb-8">
                     <h2 className="text-2xl font-bold mb-4">
-                        <Trans id="HomePage.reasonTitle">Why Choose eduMFA?</Trans>
+                        <Trans id="HomePage.reasonTitle">How eduMFA Fits into Campus IT</Trans>
                     </h2>
                     <p className="text-gray-700">
                         <Trans id="HomePage.reasonContent">
-                            eduMFA provides robust protection against hacking attacks for IT services in academic
-                            networks and beyond. By enabling multi-factor authentication, it renders traditional
-                            username-password combinations obsolete. The &apos;Passkeys&apos; method, a key focus of
-                            eduMFA, securely stores authentication keys, accessible only through additional methods like
-                            biometric scans or PINs. This approach offers strong resistance to phishing attacks, allows
-                            synchronization between compatible devices, and delivers a seamless user experience without
-                            compromising on security.
+                            eduMFA runs alongside existing campus services. Administrators can connect it to their
+                            identity provider to add MFA to single sign-on. The{" "}
+                            <Link
+                                href="https://github.com/eduMFA/edumfa-radius"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                eduMFA FreeRADIUS plugin
+                                <Link.Icon />
+                            </Link>{" "}
+                            connects RADIUS-enabled services such as VPNs to eduMFA. It can run as a module in an
+                            existing FreeRADIUS 3.x installation or in a container.
                             <br />
                             <br />
-                            Already in use at several universities across Europe, including institutions in Germany,
-                            Czech Republic, and Norway, eduMFA is continuously evolving to meet the dynamic needs of the
-                            scientific and broader IT community. Its commitment to using current, up-to-date software
-                            ensures that users always have access to the latest security features and improvements.
+                            Passkeys and WebAuthn security keys provide phishing-resistant authentication. Institutions
+                            can also offer one-time codes or push approvals to support different devices and sign-in
+                            workflows.
+                            <br />
+                            <br />
+                            The{" "}
+                            <Link
+                                href="https://github.com/eduMFA/edumfa-credential-provider"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                eduMFA Credential Provider
+                                <Link.Icon />
+                            </Link>{" "}
+                            project brings one-time codes and push approvals to Windows desktop and server sign-in. It
+                            is in development, and{" "}
+                            <Link
+                                href="https://github.com/eduMFA/edumfa-credential-provider/issues/8"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                WebAuthn support for Windows sign-in is still pending
+                                <Link.Icon />
+                            </Link>
+                            .
                         </Trans>
                     </p>
                 </section>
@@ -97,24 +129,15 @@ export default function Home() {
                     </h2>
                     <div className="text-gray-700">
                         <Trans id="HomePage.supportContent">
-                            eduMFA benefits from a strong support network and an active development community:
+                            The project is developed by contributors from higher education and research IT.
                             <ul className="list-disc list-inside mt-2">
+                                <li>DAASI International, GWDG, and Ssystems offer commercial support for eduMFA.</li>
                                 <li>
-                                    Commercial support, consulting, implementation, 2nd-level support, and managed
-                                    services are available from trusted companies like DAASI International, GWDG, and
-                                    Ssystems.
+                                    Contributors include Freie Universität Berlin, GWDG, Hochschule München, and the
+                                    University of Bamberg.
                                 </li>
                                 <li>
-                                    The development team includes contributors from leading institutions such as Freie
-                                    Universität Berlin, GWDG, Hochschule München, and University of Bamberg.
-                                </li>
-                                <li>
-                                    This collaborative approach ensures that eduMFA remains at the forefront of
-                                    authentication technology, addressing real-world needs in academic and research
-                                    environments.
-                                </li>
-                                <li>
-                                    A{" "}
+                                    Use the{" "}
                                     <Link
                                         href="https://www.listserv.dfn.de/sympa/info/edumfa-users"
                                         target="_blank"
@@ -123,9 +146,9 @@ export default function Home() {
                                         user mailing list
                                         <Link.Icon />
                                     </Link>{" "}
-                                    is available for community support and discussions.
+                                    to ask questions and share deployment experience.
                                 </li>
-                                <li>Issues and feature requests can be submitted on the GitHub repository.</li>
+                                <li>Report bugs and propose features in the project’s GitHub issue tracker.</li>
                             </ul>
                         </Trans>
                     </div>
@@ -133,7 +156,7 @@ export default function Home() {
 
                 <section className="mb-8">
                     <h2 className="text-2xl font-bold mb-4">
-                        <Trans id="HomePage.orgTitle">Organizations Using eduMFA</Trans>
+                        <Trans id="HomePage.orgTitle">eduMFA Organization Directory</Trans>
                     </h2>
                     <ScrollShadow className="max-h-96">
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 p-4">
@@ -163,20 +186,20 @@ export default function Home() {
                     </h2>
                     <p className="text-gray-700">
                         <Trans id="HomePage.installContent">
-                            The system is written in Python, uses Flask as the web framework, and an SQL database as the
-                            datastore. Installation is straightforward, providing a lean installation process.
+                            eduMFA can be installed from the Python Package Index or with Ubuntu packages, a container
+                            image, or Helm. The project also documents migration from privacyIDEA 3.9.2.
                             <br />
                             <br />
-                            You can learn more about the installation process in the{" "}
+                            See the{" "}
                             <Link
                                 href="https://edumfa.readthedocs.io/en/latest/installation/index.html"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                documentation
+                                installation guide
                                 <Link.Icon />
-                            </Link>
-                            .
+                            </Link>{" "}
+                            for system requirements and setup instructions.
                         </Trans>
                     </p>
                 </section>

@@ -21,7 +21,7 @@ msgstr "© 2026 eduMFA. Alle Rechte vorbehalten."
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.featuresContent"
-msgstr "<0><1>Unterstützung von Multi-Faktor-Authentifizierung für mehr Sicherheit</1><2>Tiefe Integration mit Shibboleth für akademische und Forschungsumgebungen</2><3>Unterstützung für moderne Authentifizierungsmethoden, einschließlich Passkeys</3><4>Einfacher Migrationspfad von privacyIDEA und anderen Authentifizierungssystemen</4><5>Kontinuierliche Entwicklung auf der Grundlage der Anforderungen der wissenschaftlichen Gemeinschaft</5><6>Konzentration auf die Verwendung und Pflege aktueller Softwarekomponenten</6><7>Unterstützung für die neuesten Python-Versionen (derzeit Python {minPyVersion} bis {maxPyVersion})</7><8>Offizielle Unterstützung für die Bereitstellung von Containern, die eine nahtlose Skalierung in Kubernetes-Clustern ermöglicht</8><9>eduMFA Authenticator App für Push-Benachrichtigungen</9></0>"
+msgstr "<0><1>Das <2>fudiscr-Plugin<3/></2> bindet eduMFA für das Campus-Single-Sign-on an den Shibboleth Identity Provider an und unterstützt tokenbasierte MFA sowie die Anmeldung mit Passkeys</1><4>Unterstützung für Passkeys und WebAuthn-Sicherheitsschlüssel</4><5>Zeit- und ereignisbasierte Einmalpasswörter</5><6>eduPUSH-Anmeldeanfragen mit dem <7>eduMFA Authenticator<8/></7> für Android und iOS bestätigen oder ablehnen</6><9>Anbindung bestehender Benutzerverzeichnisse wie LDAP</9><10>Weboberfläche für die Token-Verwaltung und die eigenständige Registrierung von Tokens</10><11>REST-API zur Anbindung von Anwendungen</11></0>"
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
@@ -46,17 +46,17 @@ msgstr "Dokumentation"
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.supportContent"
-msgstr "eduMFA profitiert von einem starken Unterstützungsnetzwerk und einer aktiven Entwicklungsgemeinschaft:<0><1>Kommerzielle Unterstützung, Beratung, Implementierung, 2nd-Level-Support und verwaltete Dienste sind von vertrauenswürdigen Unternehmen wie DAASI International, GWDG und Ssystems erhältlich.</1><2>Das Entwicklerteam besteht aus Mitarbeitern führender Institutionen wie der Freien Universität Berlin, der GWDG, der Hochschule München und der Universität Bamberg.</2><3>Dieser kollaborative Ansatz stellt sicher, dass eduMFA an der Spitze der Authentifizierungstechnologie bleibt und den realen Bedürfnissen in akademischen und Forschungsumgebungen gerecht wird.</3><4>Eine <5>Nutzer-Mailingliste<6/></5> steht der Community für Unterstützung und Diskussionen zur Verfügung.</4><7>Issues und Feature Requests können über das GitHub Repository eingereicht werden.</7></0>"
+msgstr "Mitwirkende aus Hochschulen und Forschungs-IT entwickeln das Projekt weiter.<0><1>DAASI International, GWDG und Ssystems bieten kommerziellen Support für eduMFA an.</1><2>Zu den Mitwirkenden gehören die Freie Universität Berlin, die GWDG, die Hochschule München und die Universität Bamberg.</2><3>Über die <4>Mailingliste für Anwenderinnen und Anwender<5/></4> können Sie Fragen stellen und Erfahrungen aus dem Betrieb austauschen.</3><6>Fehler und Funktionswünsche können Sie im GitHub-Issue-Tracker des Projekts melden.</6></0>"
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.aboutContent"
-msgstr "eduMFA ist ein umfassendes Authentifizierungssystem, das bestehende Anwendungen um eine Multi-Faktor-Authentifizierung erweitert und damit die Sicherheit erheblich verbessert. Ursprünglich von privacyIDEA Version 3.9.2 abgeleitet, hat sich eduMFA zu einer robusten, tief in Shibboleth integrierten Lösung entwickelt, die sich besonders für akademische und Forschungsumgebungen eignet. Es unterstützt verschiedene Authentifizierungsmethoden, einschließlich OTP-Geräte, Challenge-Response-Mechanismen, SSH-Schlüssel und die innovative Passkeys-Technologie.<0/><1/>eduMFA läuft auf Linux und ist vollständig Open-Source unter der AGPLv3-Lizenz und bietet ein flexibles und leistungsstarkes Plugin-System. Dies ermöglicht eine nahtlose Integration mit verschiedenen Identitätsmanagement-Systemen und -Anwendungen und erweitert die Funktionalität, um verschiedene Authentifizierungsanforderungen zu erfüllen. Alle Funktionen von eduMFA können kostenlos genutzt werden."
+msgstr "eduMFA ist ein selbst betriebener Server für Multi-Faktor-Authentifizierung an Hochschulen und Forschungseinrichtungen. Er ergänzt bestehende Dienste um Passkeys, Einmalcodes und Push-Bestätigungen.<0/><1/>Das Projekt entstand als Fork von privacyIDEA und steht unter der AGPLv3."
 
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.reasonContent"
-msgstr "eduMFA bietet robusten Schutz gegen Hackerangriffe für IT-Dienste in akademischen Netzwerken und darüber hinaus. Durch die Ermöglichung von Multi-Faktor-Authentifizierung macht es traditionelle Benutzername-Passwort-Kombinationen überflüssig. Die „Passkeys“-Methode, ein Hauptaugenmerk von eduMFA, speichert sicher Authentifizierungsschlüssel, die nur durch zusätzliche Methoden wie biometrische Scans oder PINs zugänglich sind. Dieser Ansatz bietet starken Widerstand gegen Phishing-Angriffe, ermöglicht die Synchronisierung zwischen kompatiblen Geräten und bietet eine nahtlose Benutzererfahrung ohne Kompromisse bei der Sicherheit.<0/><1/>eduMFA ist bereits an mehreren Universitäten in Europa im Einsatz, darunter Institutionen in Deutschland, der Tschechischen Republik und Norwegen. eduMFA wird kontinuierlich weiterentwickelt, um den dynamischen Anforderungen der wissenschaftlichen und breiteren IT-Gemeinschaft gerecht zu werden. Die Verpflichtung, aktuelle Software zu verwenden, stellt sicher, dass die Benutzer immer Zugang zu den neuesten Sicherheitsfunktionen und Verbesserungen haben."
+msgstr "eduMFA lässt sich neben bestehenden Campus-Diensten betreiben. Die IT kann eduMFA an ihren Identity Provider anbinden, um Single Sign-on um MFA zu ergänzen. Das <0>eduMFA-Plugin für FreeRADIUS<1/></0> bindet RADIUS-fähige Dienste wie VPNs an eduMFA an. Es kann als Modul in einer bestehenden FreeRADIUS-3.x-Installation oder in einem Container betrieben werden.<2/><3/>Passkeys und WebAuthn-Sicherheitsschlüssel ermöglichen eine phishingresistente Anmeldung. Für unterschiedliche Geräte und Anmeldeabläufe können Einrichtungen auch Einmalcodes oder Push-Bestätigungen anbieten.<4/><5/>Der <6>eduMFA Credential Provider<7/></6> ergänzt die Anmeldung an Windows-Desktops und -Servern um Einmalcodes und Push-Bestätigungen. Das Projekt ist in Entwicklung. Die <8>WebAuthn-Unterstützung für die Windows-Anmeldung steht noch aus<9/></8>."
 
 #. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
@@ -91,7 +91,7 @@ msgstr "<0>Eintrag Ihrer Organisation hinzufügen, aktualisieren oder entfernen<
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.featuresTitle"
-msgstr "Wesentliche Merkmale und Ziele"
+msgstr "Funktionen"
 
 #. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
@@ -106,7 +106,7 @@ msgstr "Mailing Liste"
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.orgTitle"
-msgstr "Organisationen, die eduMFA verwenden"
+msgstr "eduMFA-Organisationsverzeichnis"
 
 #. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
@@ -126,7 +126,7 @@ msgstr "Test"
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.installContent"
-msgstr "Das System ist in Python geschrieben, verwendet Flask als Web-Framework und eine SQL-Datenbank als Datenspeicher. Die Installation ist unkompliziert und bietet einen schlanken Installationsprozess.<0/><1/>Weitere Informationen über den Installationsprozess finden Sie in der <2>Dokumentation<3/></2>."
+msgstr "eduMFA lässt sich über den Python Package Index, mit Ubuntu-Paketen, als Container-Image oder mit Helm installieren. Das Projekt dokumentiert auch die Migration von privacyIDEA 3.9.2.<0/><1/>Systemanforderungen und Hinweise zur Einrichtung finden Sie in der <2>Installationsanleitung<3/></2>."
 
 #. js-lingui-explicit-id
 #: src/components/OrganizationBox.tsx
@@ -136,4 +136,4 @@ msgstr "Token-Typen:"
 #. js-lingui-explicit-id
 #: src/app/[locale]/page.tsx
 msgid "HomePage.reasonTitle"
-msgstr "Warum eduMFA?"
+msgstr "eduMFA in der Campus-IT"
